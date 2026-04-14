@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>חיפוש קניות מהיר</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f4f4f9; }
+        .container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: inline-block; }
+        input[type="text"] { padding: 10px; width: 250px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; cursor: pointer; background: #28a745; color: white; border: none; border-radius: 5px; }
+        .options { margin: 20px 0; }
+        label { margin: 0 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>חיפוש מהיר בחו"ל</h2>
+    <input type="text" id="searchInput" placeholder="מה בא לך לקנות?">
+    <div class="options">
+        <label><input type="checkbox" id="ali" checked> AliExpress</label>
+        <label><input type="checkbox" id="temu" checked> Temu</label>
+        <label><input type="checkbox" id="shein" checked> Shein</label>
+    </div>
+    <button onclick="searchAll()">חפש עכשיו!</button>
+</div>
+
+<script>
+    function searchAll() {
+        const query = document.getElementById('searchInput').value;
+        if (!query) { alert("נא להכניס מילת חיפוש"); return; }
+
+        const sites = {
+            ali: `https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(query)}`,
+            temu: `https://www.temu.com/search_result.html?search_key=${encodeURIComponent(query)}`,
+            shein: `https://www.shein.com/pdsearch/${encodeURIComponent(query)}`
+        };
+
+        if (document.getElementById('ali').checked) window.open(sites.ali, '_blank');
+        if (document.getElementById('temu').checked) window.open(sites.temu, '_blank');
+        if (document.getElementById('shein').checked) window.open(sites.shein, '_blank');
+    }
+</script>
+
+</body>
+</html>
